@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <meta name="description" content="Taskly is a simple, responsive to-do list that saves your tasks in your browser.">
+  <title>Taskly — Your daily task space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="app-card" aria-labelledby="app-title">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">✓</div>
+          <span>taskly</span>
+        </div>
+        <button class="theme-button" id="theme" type="button" aria-label="Switch to dark theme" title="Change theme">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+        </button>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">YOUR PERSONAL TASK SPACE</p>
+        <h1 id="app-title">Make today<br><span>count.</span></h1>
+        <p class="date" id="date"></p>
+      </section>
+
+      <section class="progress-panel" aria-label="Task progress">
+        <div class="progress-heading">
+          <div>
+            <p class="panel-label">YOUR PROGRESS</p>
+            <p class="progress-number" id="count">0 tasks left</p>
+          </div>
+          <span class="percent" id="percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" id="progress-bar" aria-label="Completed tasks" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="fill"></div>
+        </div>
+      </section>
+
+      <form id="form" class="add-form" autocomplete="off">
+        <label class="sr-only" for="text">Add a new task</label>
+        <input id="text" name="task" type="text" maxlength="120" placeholder="What do you need to get done?" required>
+        <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+      </form>
+      <p class="error-message" id="error" role="alert" hidden>Please enter a task before adding it.</p>
+
+      <div class="list-heading">
+        <h2>Your tasks</h2>
+        <nav class="filters" aria-label="Filter tasks">
+          <button type="button" data-filter="all" class="filter-button is-active" aria-pressed="true">All</button>
+          <button type="button" data-filter="active" class="filter-button" aria-pressed="false">Active</button>
+          <button type="button" data-filter="done" class="filter-button" aria-pressed="false">Done</button>
+        </nav>
+      </div>
+
+      <ul id="list" class="task-list" aria-live="polite"></ul>
+      <div class="empty-state" id="empty" hidden>
+        <div class="empty-icon" aria-hidden="true">✦</div>
+        <p class="empty-title">Nothing here yet</p>
+        <p class="empty-copy">Add a task above and make your day productive.</p>
+      </div>
+
+      <footer class="footer">
+        <p class="hint"><span class="status-dot"></span> Your tasks are saved on this device</p>
+        <button type="button" id="clear" class="clear-button" disabled>Clear completed</button>
+      </footer>
+    </section>
+    <p class="page-note">A little progress every day adds up.</p>
+  </main>
+</body>
+</html>
